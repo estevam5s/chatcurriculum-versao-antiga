@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import {
   Form,
   FormControl,
@@ -27,6 +28,7 @@ const formSchema = z.object({
 });
 
 const Contato = () => {
+  const navigate = useNavigate();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,6 +45,13 @@ const Contato = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 p-4 sm:p-6">
+      <Button
+        variant="outline"
+        className="mb-4"
+        onClick={() => navigate(-1)}
+      >
+        Voltar
+      </Button>
       <div className="max-w-3xl mx-auto bg-white/70 backdrop-blur-sm rounded-xl shadow-lg border border-gray-200 p-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-6">Contato</h1>
         

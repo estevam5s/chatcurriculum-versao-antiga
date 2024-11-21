@@ -1,6 +1,8 @@
 import { ChatInput } from "@/components/ChatInput";
 import { ChatMessage } from "@/components/ChatMessage";
 import { ResumePreview } from "@/components/ResumePreview";
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 
 type Step =
@@ -23,6 +25,7 @@ type Step =
   | "referencias";
 
 const ChatCurriculo = () => {
+  const navigate = useNavigate();
   const [messages, setMessages] = useState<Array<{ text: string; isAi: boolean }>>([
     {
       text: "Olá! Vou te ajudar a criar seu currículo. Para começar, qual é o seu nome completo?",
@@ -122,6 +125,13 @@ const ChatCurriculo = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 p-4 sm:p-6">
+      <Button
+        variant="outline"
+        className="mb-4"
+        onClick={() => navigate(-1)}
+      >
+        Voltar
+      </Button>
       <div className="max-w-7xl mx-auto bg-white/70 backdrop-blur-sm rounded-xl shadow-lg border border-gray-200 p-4 sm:p-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 h-[80vh]">
           <div className="flex flex-col h-full">
