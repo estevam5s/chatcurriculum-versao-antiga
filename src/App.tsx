@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import ChatCurriculo from "./pages/ChatCurriculo";
-import Sobre from "./pages/Sobre";
+import Cases from "./pages/Cases";
 import Servicos from "./pages/Servicos";
 import Contato from "./pages/Contato";
 
@@ -20,7 +20,7 @@ const App = () => (
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/criar-curriculo" element={<ChatCurriculo />} />
-          <Route path="/sobre" element={<Sobre />} />
+          <Route path="/cases" element={<Cases />} />
           <Route path="/servicos" element={<Servicos />} />
           <Route path="/contato" element={<Contato />} />
         </Routes>
