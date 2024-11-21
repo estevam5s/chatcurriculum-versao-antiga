@@ -3,40 +3,120 @@ import { ChatMessage } from "@/components/ChatMessage";
 import { ResumePreview } from "@/components/ResumePreview";
 import { useState } from "react";
 
+type Step =
+  | "nomeCompleto"
+  | "dataNascimento"
+  | "endereco"
+  | "telefone"
+  | "email"
+  | "redesSociais"
+  | "nacionalidade"
+  | "estadoCivil"
+  | "objetivoProfissional"
+  | "formacaoAcademica"
+  | "experienciaProfissional"
+  | "habilidades"
+  | "cursos"
+  | "idiomas"
+  | "projetos"
+  | "informacoesAdicionais"
+  | "referencias";
+
 const ChatCurriculo = () => {
   const [messages, setMessages] = useState<Array<{ text: string; isAi: boolean }>>([
     {
-      text: "Olá! Vou te ajudar a criar seu currículo. Para começar, qual é o seu nome?",
+      text: "Olá! Vou te ajudar a criar seu currículo. Para começar, qual é o seu nome completo?",
       isAi: true,
     },
   ]);
-  const [currentStep, setCurrentStep] = useState<"nome" | "sobrenome" | "email">("nome");
+  const [currentStep, setCurrentStep] = useState<Step>("nomeCompleto");
   const [resumeData, setResumeData] = useState<Record<string, string>>({});
+
+  const getNextQuestion = (step: Step): { nextStep: Step; question: string } => {
+    const steps: Record<Step, { nextStep: Step; question: string }> = {
+      nomeCompleto: {
+        nextStep: "dataNascimento",
+        question: "Qual é sua data de nascimento?",
+      },
+      dataNascimento: {
+        nextStep: "endereco",
+        question: "Qual é seu endereço (cidade e estado)?",
+      },
+      endereco: {
+        nextStep: "telefone",
+        question: "Qual é seu número de telefone?",
+      },
+      telefone: {
+        nextStep: "email",
+        question: "Qual é seu e-mail?",
+      },
+      email: {
+        nextStep: "redesSociais",
+        question: "Possui LinkedIn ou outras redes profissionais? Se sim, informe os links:",
+      },
+      redesSociais: {
+        nextStep: "nacionalidade",
+        question: "Qual é sua nacionalidade?",
+      },
+      nacionalidade: {
+        nextStep: "estadoCivil",
+        question: "Qual é seu estado civil?",
+      },
+      estadoCivil: {
+        nextStep: "objetivoProfissional",
+        question: "Qual é seu objetivo profissional?",
+      },
+      objetivoProfissional: {
+        nextStep: "formacaoAcademica",
+        question: "Descreva sua formação acadêmica (instituição, curso, período):",
+      },
+      formacaoAcademica: {
+        nextStep: "experienciaProfissional",
+        question: "Descreva suas experiências profissionais (empresa, cargo, período e principais atividades):",
+      },
+      experienciaProfissional: {
+        nextStep: "habilidades",
+        question: "Quais são suas principais habilidades e competências?",
+      },
+      habilidades: {
+        nextStep: "cursos",
+        question: "Liste seus principais cursos e certificados:",
+      },
+      cursos: {
+        nextStep: "idiomas",
+        question: "Quais idiomas você domina e qual seu nível em cada um?",
+      },
+      idiomas: {
+        nextStep: "projetos",
+        question: "Descreva seus principais projetos ou realizações:",
+      },
+      projetos: {
+        nextStep: "informacoesAdicionais",
+        question: "Há alguma informação adicional que gostaria de incluir?",
+      },
+      informacoesAdicionais: {
+        nextStep: "referencias",
+        question: "Gostaria de incluir referências profissionais?",
+      },
+      referencias: {
+        nextStep: "referencias",
+        question: "Ótimo! Seu currículo está pronto para download!",
+      },
+    };
+
+    return steps[step];
+  };
 
   const handleSendMessage = (message: string) => {
     setMessages((prev) => [...prev, { text: message, isAi: false }]);
     
-    let nextMessage = "";
+    setResumeData((prev) => ({ ...prev, [currentStep]: message }));
     
-    switch (currentStep) {
-      case "nome":
-        setResumeData((prev) => ({ ...prev, nome: message }));
-        nextMessage = "Ótimo! Agora, qual é o seu sobrenome?";
-        setCurrentStep("sobrenome");
-        break;
-      case "sobrenome":
-        setResumeData((prev) => ({ ...prev, sobrenome: message }));
-        nextMessage = "Perfeito! Por favor, me informe seu email:";
-        setCurrentStep("email");
-        break;
-      case "email":
-        setResumeData((prev) => ({ ...prev, email: message }));
-        nextMessage = "Muito obrigado! Seu currículo está sendo gerado.";
-        break;
-    }
+    const { nextStep, question } = getNextQuestion(currentStep);
+    setCurrentStep(nextStep);
 
     setTimeout(() => {
-      setMessages((prev) => [...prev, { text: nextMessage, isAi: true }]);
+      setMessages((prev) => [...prev, { text: question, isAi: true }]);
     }, 500);
   };
 
